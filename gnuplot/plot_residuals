@@ -50,44 +50,22 @@ else {
 # Setting up initial plot command (Momentum and pressure)
 plotCommand="plot Ux title 'Ux' with lines dt 2, Uy title 'Uy' with lines dt 2, Uz title 'Uz' with lines dt 2, p title 'p' with lines dt 3"
 
-# Adding turbulent variables to plot command
+# Adding turbulent variables to plot command (not affected by corrector loops)
 if (turbModel ne 'lam') {
-	if (pL == 1) {
-		k="< cat log*.*Foam | grep 'Solving for k' | cut -d' ' -f9 | tr -d ','"
-	}
-	else {
-        	k="< cat log*.*Foam | grep 'Solving for k' | awk 'NR % ".sprintf("%d",pL)." == 1 {print $8}' | tr -d ','"
-	}
+	k="< cat log*.*Foam | grep 'Solving for k' | cut -d' ' -f9 | tr -d ','"
 	plotCommand=plotCommand.", k title 'k' with lines"
 	if (turbModel eq 'k-eps') {
-		if (pL == 1) {
-			epsilon="< cat log*.*Foam | grep 'Solving for epsilon' | cut -d' ' -f9 | tr -d ','"
-		}
-		else {
-                	epsilon="< cat log*.*Foam | grep 'Solving for epsilon' | awk 'NR % ".sprintf("%d",pL)." == 1 {print $8}' | tr -d ','"
-        	}
+		epsilon="< cat log*.*Foam | grep 'Solving for epsilon' | cut -d' ' -f9 | tr -d ','"
 		plotCommand=plotCommand.", epsilon title 'epsilon' with lines"
 	}
 	if (turbModel eq 'k-omega') {
-		if (pL == 1) {
-			omega="< cat log*.*Foam | grep 'Solving for omega' | cut -d' ' -f9 | tr -d ','"
-		}
-		else {
-                        omega="< cat log*.*Foam | grep 'Solving for omega' | awk 'NR % ".sprintf("%d",pL)." == 1 {print $8}' | tr -d ','"
-                }
+		omega="< cat log*.*Foam | grep 'Solving for omega' | cut -d' ' -f9 | tr -d ','"
 		plotCommand=plotCommand.", omega title 'omega' with lines"
 	}
 	if (turbModel eq 'k-eps-phit-f') {
-		if (pL == 1) {
-			epsilon="< cat log*.*Foam | grep 'Solving for epsilon' | cut -d' ' -f9 | tr -d ','"
-			phit="< cat log*.*Foam | grep 'Solving for phit' | cut -d' ' -f9 | tr -d ','"
-			f="< cat log*.*Foam | grep 'Solving for f' | cut -d' ' -f9 | tr -d ','"
-		}
-		else {
-                        epsilon="< cat log*.*Foam | grep 'Solving for epsilon' | awk 'NR % ".sprintf("%d",pL)." == 1 {print $8}' | tr -d ','"
-                        phit="< cat log*.*Foam | grep 'Solving for phit' | awk 'NR % ".sprintf("%d",pL)." == 1 {print $8}' | tr -d ','"
-                        f="< cat log*.*Foam | grep 'Solving for f' | awk 'NR % ".sprintf("%d",pL)." == 1 {print $8}' | tr -d ','"
-              	}
+		epsilon="< cat log*.*Foam | grep 'Solving for epsilon' | cut -d' ' -f9 | tr -d ','"
+		phit="< cat log*.*Foam | grep 'Solving for phit' | cut -d' ' -f9 | tr -d ','"
+		f="< cat log*.*Foam | grep 'Solving for f' | cut -d' ' -f9 | tr -d ','"
                 plotCommand=plotCommand.", epsilon title 'epsilon' with lines, phit title 'phit' with lines, f title 'f' with lines"
         }
 }
